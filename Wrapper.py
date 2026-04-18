@@ -118,7 +118,7 @@ class ChessWrapper:
             # user_input = input(f"按下回车键(Enter)继续下一步，或输入 q 退出\n{steps}步:")
             # if user_input.lower() == 'q':
             #     break
-            time.sleep(0.3)
+            time.sleep(0.5)
             move = self._play()
             # print(f"move: {move}")
             steps += 1
