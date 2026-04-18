@@ -73,6 +73,7 @@ class StockfishPlayerWrapper(PlayerWrapper):
 
 class MixPlayerWrapper(PlayerWrapper):
     """
+    num 0-10 表示使用stockfish的次数,越大越强
     用 python-chess 的 chess.engine 接口对接 Stockfish。
     skill_level: 0-20，0 最弱，20 最强
     time_limit:  每步思考时间（秒）
@@ -99,11 +100,14 @@ class MixPlayerWrapper(PlayerWrapper):
 class HumanPlayerWrapper(PlayerWrapper):
     def __init__(self) -> None:
         super().__init__()
+        self.oracal = StockfishPlayerWrapper(skill_level=20)
     def policy(self,board: chess.Board,x=None) -> chess.Move:
         while True:
             move_str = input("choose your move: ").strip()
             if move_str == 'q': # 如果用户直接按回车
                 exit()
+            if move_str == 'h':
+                return self.oracal.policy(board)
             try:
                 # 1. 将字符串解析为 chess.Move 对象
                 move = chess.Move.from_uci(move_str)
